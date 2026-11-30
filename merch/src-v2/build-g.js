@@ -31,8 +31,8 @@ D.places.forEach(p=>{p.href=p.img?'data:image/jpeg;base64,'+fs.readFileSync(R+p.
   const SN=15, SG=8, SH=(MH-(SN-1)*SG)/SN, TW=BW, TH=BH;
   const slots=[];
   for(let j=0;j<SN;j++)slots.push([M,TOP+j*(SH+SG),SWD,SH,'tcs']);
-  for(let j=0;j<SN;j++)slots.push([W-M-SWD,TOP+j*(SH+SG),SWD,SH,'tcs']);
   const BN=D.places.length-2*SN, BW2=(W-2*M-(BN-1)*8)/BN;for(let i=0;i<BN;i++)slots.push([M+i*(BW2+8),BY,BW2,BH,'tcb']);
+  for(let j=SN-1;j>=0;j--)slots.push([W-M-SWD,TOP+j*(SH+SG),SWD,SH,'tcs']);
   // ---------- map vectors ----------
   const pr=c=>{const q=map.project(c);return f(q.x)+','+f(q.y);};
   const lineD=g=>{const L=g.type==='LineString'?[g.coordinates]:g.type==='MultiLineString'?g.coordinates:[];return L.map(l=>'M'+l.map(pr).join('L')).join('');};
@@ -68,7 +68,7 @@ D.places.forEach(p=>{p.href=p.img?'data:image/jpeg;base64,'+fs.readFileSync(R+p.
 <circle cx="${br+4}" cy="${br+4}" r="${br}" fill="${CREAM}" stroke="${INK}" stroke-width="2.2"/><text x="${br+4}" y="${f(br+4+br*0.36)}" text-anchor="middle" font-family="Roboto Slab" font-weight="900" font-size="${f(br*1.02)}" fill="${INK}">${p.n}</text>
 <text y="${f(by+7+nf)}" font-family="Roboto Condensed" font-weight="700" font-size="${nf}" fill="${INK}">${tspans(nm,6,nf+0.5)}</text><text y="${f(by+7+nf+nm.length*(nf+0.5)-0.5)}" font-family="Roboto Condensed" font-weight="500" font-size="${wf}" fill="${INK}">${tspans(why,6,wf+1.2)}</text></g>`;}).join('\n');
   // start: an admit-one ticket in the title band
-  const sT='Start at photo 1, top left ↓  Then the right side, then the bottom row, left to right: 1 to 42.';cv.font='600 14px "Roboto Condensed"';const sw2=cv.measureText(sT).width+24;
+  const sT='Start at photo 1, top left ↓  Down the left side, along the bottom, then up the right: 1 to 42.';cv.font='600 14px "Roboto Condensed"';const sw2=cv.measureText(sT).width+24;
   const start=`<g id="Start_here" transform="translate(${M} 168)"><rect x="3" y="3" width="${f(110+sw2)}" height="32" fill="#000"/><rect width="110" height="32" fill="${INK}" stroke="${YEL}" stroke-width="2"/><text x="55" y="21" text-anchor="middle" font-family="Roboto Condensed" font-weight="900" font-size="13" letter-spacing="2.2" fill="${YEL}">ADMIT ONE</text><rect x="110" width="${f(sw2)}" height="32" fill="${YEL}" stroke="${INK}" stroke-width="2"/><line x1="110" y1="4" x2="110" y2="28" stroke="${INK}" stroke-width="1.6" stroke-dasharray="3 3"/><text x="122" y="21" font-family="Roboto Condensed" font-weight="600" font-size="14" fill="${INK}">${esc(sT)}</text></g>`;
   // ---------- title & intro ----------
   const introW=W-M-938, ix=W-M-introW;
