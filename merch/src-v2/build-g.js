@@ -8,6 +8,7 @@ const PALS={
  sage:{land:'#c8cda4',park:'#a2b276',hatch:'#87985c',water:'#94b4b6',rail:'#6f6a52',casing:'#6f6a52',minor:'#eeead8',major:'#fbf8ee',label:'#4f4c3a',lstroke:'#c8cda4'}};
 PALS.retro={land:'#231b17',park:'#3f4a26',hatch:'#5f6d34',water:'#2f6b6e',rail:'#7a6a58',casing:'#120d0b',minor:'#6d5e4f',major:'#ecd9b4',label:'#f1e2c2',lstroke:'#120d0b',ui:{INK:'#140f0d',CREAM:'#f1e2c2',BG:'#1c1512',YEL:'#E9B03B'},eras:['#E9B03B','#E0742F','#C73A35','#9B5A9E','#2F9E94','#5B8FC7']};
 PALS.punk={land:'#151515',park:'#1f2a1d',hatch:'#2f4a2b',water:'#1b2f52',rail:'#555555',casing:'#000000',minor:'#3b3b3b',major:'#ebe5d8',label:'#ebe5d8',lstroke:'#000000',ui:{INK:'#000000',CREAM:'#f2ede2',BG:'#0d0d0d',YEL:'#FFE000'},eras:['#FFE000','#FF7A00','#FF2E4D','#B04DFF','#1EA7FF','#19E3A6']};
+PALS.bright={land:'#1f2336',park:'#2f8a55',hatch:'#6fcf92',water:'#2f6fd1',rail:'#8a8fa6',casing:'#0b0c10',minor:'#c9c2b2',major:'#f6eedb',label:'#f3e9d2',lstroke:'#0b0c10',ui:{INK:'#000000',CREAM:'#f2ede2',BG:'#1a1d2c',YEL:'#FFE000'},eras:['#FFE000','#FF7A00','#FF2E4D','#B04DFF','#1EA7FF','#19E3A6']};
 const PALN=process.argv[3]||'night';
 const D=JSON.parse(fs.readFileSync(SP+'/v2/data-2000s.json','utf8'));
 D.places.forEach(p=>{p.href=p.img?'data:image/jpeg;base64,'+fs.readFileSync(R+p.img).toString('base64'):'';});
